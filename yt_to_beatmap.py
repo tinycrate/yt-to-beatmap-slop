@@ -155,8 +155,8 @@ def main():
 
     # Core arguments
     parser.add_argument("url", help="YouTube URL")
-    parser.add_argument("--start", type=float, help="Start time in seconds")
-    parser.add_argument("--end", type=float, help="End time in seconds")
+    parser.add_argument("--start", type=float, help="Start time in seconds (for download)")
+    parser.add_argument("--end", type=float, help="End time in seconds (for download)")
     parser.add_argument("--output-dir", default="generated_beatmaps", help="Base output directory")
     parser.add_argument("--title", help="Override beatmap title")
     
@@ -194,6 +194,8 @@ def main():
         ("--cfg_scale", {"type": float}),
         ("--super_timing", {"action": "store_true"}),
         ("--in_context", {"nargs": "*"}),
+        ("--start_time", {"type": int}),
+        ("--end_time", {"type": int}),
         # Add new parameters here
     ]
 
